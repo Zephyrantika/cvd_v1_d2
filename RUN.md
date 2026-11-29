@@ -1,12 +1,12 @@
 # 运行说明
 
-这一版补齐了之前缺的三样东西：Python 包 `src_package/`、`pyproject.toml`、以及运行所需的分数矩阵与扰动划分（见 Release 附件 `direction2_v2_run_inputs.zip`）。
+这一版补齐了之前缺的三样东西：Python 包 `src/`、`pyproject.toml`、以及运行所需的分数矩阵与扰动划分（见 Release 附件 `direction2_v2_run_inputs_2026-11-29.zip`）。
 
 ## 目录
 
 ```
 递交_方向二_v2/
-├── src_package/phenotype_modules_v0/   库代码（脚本 import 的就是它）
+├── src/phenotype_modules_v0/           库代码（脚本 import 的就是它）
 ├── code/                               65–121 号脚本
 ├── docs/                               方法与结果文档
 ├── tables/                             结果表（含 module_table.csv）
