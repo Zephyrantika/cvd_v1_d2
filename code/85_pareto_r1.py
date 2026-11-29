@@ -21,13 +21,16 @@ OUT = DIR / "outputs/pareto_r1"
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--v0-root", default=None)
     parser.add_argument("--fold", type=int, default=0)
     parser.add_argument("--min-rep", type=float, default=0.7)
     parser.add_argument("--max-hub", type=float, default=0.5)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
-    ppi = pd.read_parquet(DIR.parents[0] / "phenotype-network-v0/data/processed/string_gene_edges_700.parquet",
+    from phenotype_modules_v0.config import resolve_paths
+    paths = resolve_paths(args.v0_root)
+    ppi = pd.read_parquet(paths.v0("data/processed/string_gene_edges_700.parquet"),
                           columns=["gene_a", "gene_b", "weight"])
     adjacency: dict[str, dict[str, float]] = {}
     for a, b, w in zip(ppi["gene_a"].astype(str), ppi["gene_b"].astype(str), ppi["weight"].astype(float)):

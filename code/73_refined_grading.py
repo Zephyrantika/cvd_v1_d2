@@ -164,7 +164,10 @@ def main() -> int:
         lam = lam[lam.variant == "refined"][["disease_id", "replication"]]
         table = table.merge(lam, on="disease_id", how="left")
     else:
-        rep = pd.read_parquet(args.rep_source)[["disease_id", "replication"]]
+        rep = pd.read_parquet(args.rep_source)
+        if "variant" in rep.columns:
+            rep = rep[rep["variant"] == "refined"]
+        rep = rep.drop_duplicates("disease_id")[["disease_id", "replication"]]
         table = table.merge(rep, on="disease_id", how="left")
 
     ppi = pd.read_parquet(paths.v0("data/processed/string_gene_edges_700.parquet"),
