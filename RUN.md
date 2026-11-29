@@ -27,41 +27,37 @@ pip install -e .
 
 ## 数据放置
 
-从 Release 下载 `direction2_v2_run_inputs.zip`，解压后把 `outputs/` 合并进项目根，得到：
+从 Release 下载三个附件，解压到项目根：
 
-```
-outputs/scores/fold_0..4/score_matrix.npz      分数矩阵（约 44 MB）
-outputs/partitions/fold_0..4/partitions.parquet 100 次扰动划分
-outputs/modules_doc/fold_0..4/                 基线模块
-outputs/lam_refine/                            精修结果（各配置）
-outputs/consensus/                             共识输入
-data/chain/                                    10 张整合表
-```
+| 附件 | 解压后 | 内容 |
+|---|---|---|
+| `direction2_v2_run_inputs_*.zip` | `outputs/`、`data/chain/` | 分数矩阵（5 折）、扰动划分、基线模块、精修结果、共识输入、整合数据链 |
+| `direction2_v0_lite_*.zip` | `v0_lite/` | 上游最小可用数据：异质图与转移矩阵（5 折）、表型/基因/PPI/GO、折划分、RWR alpha |
 
-上游异质图（`data/graphs/fold_*/`）来自主项目 `phenotype-network-v0`，按 `docs/DATA_SOURCES.md` 自行构建；本方向不重新生成图，只读它的转移矩阵与节点表。
+`--v0-root` 指向 `v0_lite/` 即可，不需要再找上游 `phenotype-network-v0` 项目。
+
+如果已有完整上游项目，也可以把 `--v0-root` 指向它，两者等价。
 
 ## 复现主结果（三步）
 
 主结果 A 级 73.6%（精修选点）与 46.2%（同口径基线）不是单跑一次精修就能得到的，需要三步。
 
 ```powershell
-# 0. 先确认上游 v0 项目可用（提供图、转移矩阵、GO 注释）
-#    --v0-root 指向 phenotype-network-v0 根目录
 
 # 1. 生成候选并选点（读 outputs/lam_refine 下已有的各配置结果）
-python code/85_pareto_r1.py --v0-root <v0根目录> --fold 0
+python code/85_pareto_r1.py --v0-root v0_lite --fold 0
 #   产出 outputs/pareto_r1/members_fold0.parquet 与 selected_fold0.parquet
 #   实测：z 中位 2.932、复现率均值 0.863、hub 中位 0.212、91 个疾病
 
 # 2. 分级（100 次随机表型零模型，单折约 20–45 分钟）
-python code/73_refined_grading.py --v0-root <v0根目录> --fold 0 --draws 100 `
+python code/73_refined_grading.py --v0-root v0_lite --fold 0 --draws 100 `
   --members outputs/pareto_r1/members_fold0.parquet `
   --rep-source outputs/pareto_r1/selected_fold0.parquet `
   --tag r1
 
 # 3. 基线对照（同口径）
 python code/91_prep_base.py --fold 0
-python code/73_refined_grading.py --v0-root <v0根目录> --fold 0 --draws 100 `
+python code/73_refined_grading.py --v0-root v0_lite --fold 0 --draws 100 `
   --members outputs/pareto/base_members_fold0.parquet `
   --rep-source outputs/pareto/base_rep_fold0.parquet `
   --tag base
