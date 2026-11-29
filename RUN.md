@@ -69,3 +69,22 @@ python code/73_refined_grading.py --v0-root <主项目路径> --fold 0 --draws 1
 ## 复现核对
 
 跑完上面两步，fold 0 应得到约 91 个疾病、A 级比例 73.6%（精修）与 46.2%（同口径基线）。若数字差异超过 3 个百分点，先检查分数矩阵版本与折划分是否与 `data_chain/chain_manifest.json` 一致。
+
+
+## 实测注意事项（2026-11-29 从发布件跑通后补）
+
+以下三条是作者用「干净克隆 + Release 附件」实跑时遇到的，不是代码问题，但不写会浪费对方时间。
+
+**一、不要放在 C:\Users\...\Temp 下运行。** 该目录下创建 `outputs/qc` 会报 `PermissionError [WinError 5]`。换到普通目录（例如 `D:\work\d2`）即可。
+
+**二、`--draws` 决定 p 值的地板。** 100 次抽样地板是 0.0099，10 次是 0.0909。用 10 次做冒烟测试时 A 级必然为 0，这是抽样分辨率，不是流程坏了。要复现 73.6% 必须用 `--draws 100`，单折约 20 分钟。
+
+**三、分级输出里会混入对照模块。**  `73_refined_grading.py` 除了给定成员，还会带上基线与共识做对照，因此行数多于 91。只要精修那一档时，按 `module_id` 过滤：
+
+```python
+import pandas as pd
+d = pd.read_parquet("outputs/refined_grading/fold_0_repro/refined_graded.parquet")
+d = d[d.module_id.astype(str).str.endswith(":lam1.0")]
+```
+
+冒烟测试实测输出（fold 0、runs=5）：基线 z 2.173、共识 1.650、精修 2.101，复现率 0.791 / 0.931 / 0.910。与 `--runs 20` 的主结果（2.173 / 1.650 / 2.101，0.793 / 0.924 / 0.898）一致，说明流程可复现。
