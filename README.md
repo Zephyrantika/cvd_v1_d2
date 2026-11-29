@@ -242,3 +242,15 @@ STRING 900 上重跑精修并分级，结论是否定的。
 | G3 修正 | 原自指秩检验作废；独立参考半批后 KS p=7e-5、假阳性 4.09%（名义 5%），p≤0.01 需更多参考抽样 |
 
 完整说明见 docs/INTEGRATION_RESPONSE.md。
+## v2.13 更新（2026-11-29）补齐运行所需文件
+
+上一版只发布了脚本、文档与结果表，缺三样关键内容，导致对接方无法端到端复现，只能手工重写核心交换。本版补上：
+
+| 补齐内容 | 位置 |
+|---|---|
+| Python 包 phenotype_modules_v0（34 个文件） | 仓库 src_package/ |
+| pyproject.toml（依赖声明） | 仓库根目录 |
+| 分数矩阵 44.6 MB、扰动划分 6.2 MB、基线模块、精修结果、共识输入 | Release 附件 direction2_v2_run_inputs_2026-11-29.zip（55.8 MB） |
+| 安装与最小复现步骤 | 仓库 RUN.md |
+
+装完包、放好输入后，跑 code/60_lam_refine.py 与 code/73_refined_grading.py 两步即可复现 fold 0 的 A 级 73.6%（精修）与 46.2%（同口径基线）。
