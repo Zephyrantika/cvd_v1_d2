@@ -2,14 +2,15 @@
 
 用法：
     python run_v1d2_full.py --stage verify
-    python run_v1d2_full.py --stage compare
+    python run_v1d2_full.py --stage compare              # 表格，默认
+    python run_v1d2_full.py --stage compare --format json
     python run_v1d2_full.py --stage table
     python run_v1d2_full.py --stage grade --disease MONDO:0007269 --fold 0
     python run_v1d2_full.py --stage reproduce --fold 0 --draws 100 --runs 20
     python run_v1d2_full.py --stage five-fold --draws 100 --runs 20
 
 包内已含：Python 包、61 个脚本、五折分数矩阵与扰动划分、26 组候选精修、
-最终选点、五折分级结果、数据链、上游最小数据 v0_lite。
+最终选点、五折分级结果、数据链、上游最小数据 v0_lite、模块总表。
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
 import os
 import subprocess
 import sys
@@ -70,15 +72,29 @@ def verify() -> dict:
     }
 
 
+def _mcnemar_exact(gained: int, lost: int) -> float:
+    """精确 McNemar：对不一致对做二项检验（p=0.5），双侧。"""
+    n = gained + lost
+    if n == 0:
+        return 1.0
+    k = min(gained, lost)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (2 ** n)
+    return min(1.0, 2 * tail)
+
+
 def compare_fold(fold: int) -> dict:
     base = require_bundle()
-    out = {"fold": fold}
+    frames = {}
     for tag in ("base_same", "r1"):
         path = base / "outputs" / "refined_grading" / f"fold_{fold}_{tag}" / "refined_graded.parquet"
         if not path.exists():
             raise FileNotFoundError(f"缺少分级结果: {path}")
         frame = pd.read_parquet(path)
-        out["baseline" if tag == "base_same" else "method"] = {
+        frame["disease_id"] = frame["disease_id"].astype(str)
+        frames[tag] = frame.set_index("disease_id")
+
+    def summarize(frame: pd.DataFrame) -> dict:
+        return {
             "diseases": int(len(frame)),
             "A": int((frame["grade"] == "A").sum()),
             "A_fraction": round(float((frame["grade"] == "A").mean()), 4),
@@ -87,24 +103,64 @@ def compare_fold(fold: int) -> dict:
             "rep_ge_07": round(float((frame["replication"] >= 0.7).mean()), 4),
             "hub_median": round(float(frame["hub"].median()), 3),
         }
-    out["delta_A_fraction"] = round(out["method"]["A_fraction"] - out["baseline"]["A_fraction"], 4)
-    return out
+
+    common = frames["base_same"].index.intersection(frames["r1"].index)
+    flag_b = frames["base_same"].loc[common, "grade"].eq("A")
+    flag_m = frames["r1"].loc[common, "grade"].eq("A")
+    return {
+        "fold": fold,
+        "diseases": int(len(common)),
+        "baseline": summarize(frames["base_same"].loc[common]),
+        "method": summarize(frames["r1"].loc[common]),
+        "gained": int((~flag_b & flag_m).sum()),
+        "lost": int((flag_b & ~flag_m).sum()),
+        "delta_A_fraction": round(float(flag_m.mean() - flag_b.mean()), 4),
+    }
 
 
 def compare_five_fold() -> dict:
     folds = [compare_fold(f) for f in range(5)]
-    total = sum(f["method"]["diseases"] for f in folds)
+    total = sum(f["diseases"] for f in folds)
     base_a = sum(f["baseline"]["A"] for f in folds)
     method_a = sum(f["method"]["A"] for f in folds)
+    gained = sum(f["gained"] for f in folds)
+    lost = sum(f["lost"] for f in folds)
     return {
         "per_fold": folds,
         "diseases": total,
         "baseline_A": base_a,
         "method_A": method_a,
+        "gained": gained,
+        "lost": lost,
+        "mcnemar_p": _mcnemar_exact(gained, lost),
         "baseline_fraction": round(base_a / max(total, 1), 4),
         "method_fraction": round(method_a / max(total, 1), 4),
         "delta": round((method_a - base_a) / max(total, 1), 4),
     }
+
+
+def print_table(payload: dict) -> None:
+    print("方向二 vs 基线：A 级可靠模块比例")
+    print("同口径：同一分数矩阵、同一候选集、同一折划分")
+    print("")
+    header = f"{'fold':<6}{'n':>5}{'基线 A':>14}{'方向二 A':>15}{'差值':>10}{'基线 z':>10}{'方向二 z':>10}"
+    print(header)
+    print("-" * 74)
+    for item in payload["per_fold"]:
+        b, m = item["baseline"], item["method"]
+        print(f"{item['fold']:<6}{item['diseases']:>5}"
+              f"{b['A']:>8}/{b['diseases']:<5}{m['A']:>8}/{m['diseases']:<5}"
+              f"{100 * item['delta_A_fraction']:>+8.1f}pt"
+              f"{b['z_median']:>10.2f}{m['z_median']:>10.2f}")
+    print("-" * 74)
+    print(f"{'合计':<6}{payload['diseases']:>5}"
+          f"{payload['baseline_A']:>8}/{payload['diseases']:<5}"
+          f"{payload['method_A']:>8}/{payload['diseases']:<5}"
+          f"{100 * payload['delta']:>+8.1f}pt")
+    print("")
+    print(f"基线 {100 * payload['baseline_fraction']:.1f}%  ->  方向二 {100 * payload['method_fraction']:.1f}%"
+          f"（+{100 * payload['delta']:.1f} 个百分点）")
+    print(f"配对变化：增 {payload['gained']}、减 {payload['lost']}；McNemar 精确检验 p = {payload['mcnemar_p']:.2e}")
 
 
 def _run(script: str, args: list[str], timeout: int | None = None) -> subprocess.CompletedProcess:
@@ -144,6 +200,7 @@ def main() -> int:
     parser.add_argument("--fold", type=int, default=0)
     parser.add_argument("--draws", type=int, default=100)
     parser.add_argument("--runs", type=int, default=20)
+    parser.add_argument("--format", choices=["table", "json"], default="table")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
@@ -177,7 +234,10 @@ def main() -> int:
 
     if args.stage == "compare":
         payload = compare_five_fold()
-        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        if args.format == "json":
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            print_table(payload)
         return 0
 
     if args.stage == "reproduce":
@@ -188,8 +248,8 @@ def main() -> int:
     payload = [run_pipeline(f, args.draws, args.runs) for f in range(5)]
     total = sum(p["diseases"] for p in payload)
     hits = sum(p["A"] for p in payload)
-    summary = {"per_fold": payload, "diseases": total, "A": hits, "fraction": round(hits / max(total, 1), 4)}
-    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(json.dumps({"per_fold": payload, "diseases": total, "A": hits,
+                      "fraction": round(hits / max(total, 1), 4)}, ensure_ascii=False, indent=2))
     return 0
 
 
