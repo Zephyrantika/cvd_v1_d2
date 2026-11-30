@@ -65,7 +65,15 @@ def main() -> int:
                                               "replication": float(base_rep.get(disease, 0.0)),
                                               "z": float(base_mods.loc[base_mods.module_id == module_id, "z_spec"].iloc[0])})
 
+    # 只纳入标准网格（lambda × mu × size），排除 ppi900、top500 等实验性配置，
+    # 否则同一份输入在不同目录结构下会选出不同模块，破坏可复现性。
+    grid = {f"fold_{args.fold}_lam{l}_mu{m}_size{s}"
+            for l in ("0.2", "0.3", "0.5", "0.7", "1.0", "2.0")
+            for m in ("0.0", "0.5", "1.0")
+            for s in ("15", "20", "25", "30", "40")}
     for path in sorted((DIR / "outputs/lam_refine").glob(f"fold_{args.fold}_lam*")):
+        if path.name not in grid:
+            continue
         mem_path = path / "lam_refine_members.parquet"
         table_path = path / "lam_refine.parquet"
         if not (mem_path.exists() and table_path.exists()):
