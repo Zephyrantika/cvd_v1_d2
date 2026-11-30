@@ -1,0 +1,10 @@
+{
+  "fold": 2,
+  "diseases": 90,
+  "runs_per_disease": 100,
+  "modules": 630,
+  "modules_per_disease_median": 7.0,
+  "core_fraction_median": 0.851,
+  "collapses": 0,
+  "seconds": 2304.92
+}

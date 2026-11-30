@@ -16,27 +16,31 @@
 
 ## 安装
 
+完整包已随仓库发布在 `v1d2_full/`，不需要额外下载。
+
 ```powershell
-# 建议独立虚拟环境，Python 3.11+
-python -m venv .venv
-.venv\Scripts\activate
-pip install -e .
+git clone https://github.com/Zephyrantika/cvd_v1_d2
+cd cvd_v1_d2
+python run_v1d2_full.py --stage verify
+python run_v1d2_full.py --stage compare
 ```
 
-`pyproject.toml` 依赖：numpy、pandas、pyarrow、scipy、PyYAML、python-igraph、leidenalg、statsmodels。
+`--stage verify` 清点 14 项必需组件；`--stage compare` 用冻结结果给出五折基线与方法对照，秒级返回。
 
-## 数据放置
+需要独立环境时，`pip install -e v1d2_full` 可安装包内 `pyproject.toml` 声明的依赖。
 
-从 Release 下载三个附件，解压到项目根：
+## 包内结构
 
-| 附件 | 解压后 | 内容 |
-|---|---|---|
-| `direction2_v2_run_inputs_*.zip` | `outputs/`、`data/chain/` | 分数矩阵（5 折）、扰动划分、基线模块、精修结果、共识输入、整合数据链 |
-| `direction2_v0_lite_*.zip` | `v0_lite/` | 上游最小可用数据：异质图与转移矩阵（5 折）、表型/基因/PPI/GO、折划分、RWR alpha |
-
-`--v0-root` 指向 `v0_lite/` 即可，不需要再找上游 `phenotype-network-v0` 项目。
-
-如果已有完整上游项目，也可以把 `--v0-root` 指向它，两者等价。
+```
+v1d2_full/
+├── src/phenotype_modules_v0/   库代码
+├── code/                       61 个脚本
+├── outputs/                    分数矩阵、扰动划分、候选、选点、分级结果
+├── data/chain/                 10 张整合表
+├── v0_lite/                    上游最小数据（图、转移矩阵、GO、折划分）
+├── tables/                     模块总表与结果表
+└── docs/                       方法、复现审计、接口规范
+```
 
 ## 复现主结果（三步）
 

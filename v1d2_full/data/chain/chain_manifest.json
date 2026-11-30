@@ -1,0 +1,45 @@
+{
+  "created": "2026-11-16T22:54:01.648327",
+  "tables": {
+    "dim_disease.parquet": {
+      "rows": 452,
+      "sha256": "27668a1eaaca7be449660eb5ed9e71feb38fdcc1472f68b481ddd09e393983e0"
+    },
+    "dim_gene.parquet": {
+      "rows": 44542,
+      "sha256": "5278f7b2f04915cdda9e0272b2ea0db786e9ffc7fe4b687185c9108fcac2b990"
+    },
+    "dim_pathway.parquet": {
+      "rows": 3543,
+      "sha256": "2285e859c60898ad83047d6db8fe3f6cb31488d481262dba8e6af827ec731d9d"
+    },
+    "dim_phenotype.parquet": {
+      "rows": 19894,
+      "sha256": "6d55e40b686c73e672effb6d68a3af06a882c0114808d1558d1eb0a0f739c1e1"
+    },
+    "fact_disease_gene.parquet": {
+      "rows": 4238,
+      "sha256": "6e80ef3f1e9411ec6b65d123d6fbacd2cff90dcc50cfdd38342c6445ced2f3bd"
+    },
+    "fact_disease_phenotype.parquet": {
+      "rows": 11532,
+      "sha256": "3a5edcc3534a57a50fcc1a0b8e8c489f0cdd8441ef0203d35d6361a24bb60aa3"
+    },
+    "fact_gene_gene.parquet": {
+      "rows": 1137208,
+      "sha256": "9faaa60e1259ccfb073ba99f79234572e6e7457f4db8c63136f9272f4e277c8e"
+    },
+    "fact_gene_pathway.parquet": {
+      "rows": 182054,
+      "sha256": "57b856850da4e087cc78e9947fb2a10ccc039ebb13d5f2fb4ca8af5bb74bcd68"
+    },
+    "fact_gene_phenotype.parquet": {
+      "rows": 264510,
+      "sha256": "79e26364f3c9102ae9dc8cd3273fe43f7dbf3cbbd0ed950e02372547e0a0aea6"
+    },
+    "fact_gene_tissue.parquet": {
+      "rows": 76153,
+      "sha256": "e54096797d36fe12d1747978ec88fe6655b4218926253b38aa826efeb2c56c8d"
+    }
+  }
+}

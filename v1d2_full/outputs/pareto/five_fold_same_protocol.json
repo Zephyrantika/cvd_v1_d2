@@ -1,0 +1,42 @@
+{
+  "diseases": 452,
+  "base_A": 99,
+  "r1_A": 226,
+  "base_frac": 0.219,
+  "r1_frac": 0.5,
+  "gained": 140,
+  "lost": 13,
+  "mcnemar_p": 4.614222568073069e-28,
+  "per_fold": [
+    {
+      "fold": 0,
+      "diseases": 91,
+      "base_A": 42,
+      "r1_A": 66
+    },
+    {
+      "fold": 1,
+      "diseases": 91,
+      "base_A": 14,
+      "r1_A": 39
+    },
+    {
+      "fold": 2,
+      "diseases": 90,
+      "base_A": 14,
+      "r1_A": 42
+    },
+    {
+      "fold": 3,
+      "diseases": 90,
+      "base_A": 10,
+      "r1_A": 45
+    },
+    {
+      "fold": 4,
+      "diseases": 90,
+      "base_A": 19,
+      "r1_A": 34
+    }
+  ]
+}

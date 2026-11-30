@@ -1,0 +1,44 @@
+{
+  "candidate_universe_sha256": "c9b3db18d58664477404a6473033ad10b74b471996ebe89a93f35445606779b9",
+  "checks": {
+    "all_diseases_assigned_once": true,
+    "candidate_universe_nonempty": true,
+    "disease_sets_disjoint": true,
+    "family_sets_disjoint": true,
+    "hpo_gene_edges_train_only": true,
+    "no_cross_fold_parent_child_pairs": true,
+    "no_direct_answer_edges": true,
+    "no_test_contributors": true,
+    "no_validation_contributors": true
+  },
+  "cross_fold_parent_child_pairs": [],
+  "direct_answer_edge_count": 0,
+  "fold": 0,
+  "hpo_gene_edges": 9571,
+  "parent_child_disease_pair_count": 0,
+  "test_candidate_coverage": {
+    "covered_genes": 98,
+    "fraction": 0.98,
+    "reference_genes": 100,
+    "unevaluable_gene_ids": [
+      "4567",
+      "7716"
+    ]
+  },
+  "test_diseases": 91,
+  "test_families": 17,
+  "train_diseases": 270,
+  "train_families": 173,
+  "validation_candidate_coverage": {
+    "covered_genes": 97,
+    "fraction": 0.97,
+    "reference_genes": 100,
+    "unevaluable_gene_ids": [
+      "10984",
+      "81575",
+      "105259599"
+    ]
+  },
+  "validation_diseases": 91,
+  "validation_families": 27
+}

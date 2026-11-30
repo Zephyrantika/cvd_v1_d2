@@ -1,0 +1,11 @@
+{
+  "fold": 0,
+  "consensus_modules": 119,
+  "consensus_frac_A": 0.555,
+  "consensus_z_median": null,
+  "consensus_stability_median": 0.873,
+  "v0_modules": 98,
+  "v0_frac_A": 0.551,
+  "v0_stability_median": 0.774,
+  "seconds": 215.24
+}

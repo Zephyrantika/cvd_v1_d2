@@ -1,0 +1,24 @@
+{
+  "fold": 0,
+  "diseases": 91,
+  "source_counts": {
+    "baseline": 29,
+    "lam1.0_mu1.0_size15": 13,
+    "lam1.0_mu1.0": 8,
+    "lam0.2_mu0.0_size25": 6,
+    "lam0.3_mu0.0_size25": 5,
+    "lam1.0_mu1.0_size40": 4,
+    "lam1.0_mu1.0_size20": 3,
+    "lam0.5_mu1.0": 3,
+    "lam0.5_mu0.5_size25": 2,
+    "lam1.0_mu1.0_size25_ppi900": 2,
+    "lam0.3_mu1.0_size25": 2,
+    "lam0.2_mu1.0_size25": 2
+  },
+  "front_size_mean": 2.11,
+  "candidates_mean": 28.7,
+  "z_median": 2.932,
+  "rep_mean": 0.863,
+  "hub_median": 0.21,
+  "frac_rep_ge_0.7": 0.934
+}

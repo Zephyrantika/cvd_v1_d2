@@ -1,0 +1,18 @@
+{
+  "fold": 0,
+  "draws": 100,
+  "diseases": 265,
+  "counts": {
+    "A": 121,
+    "C": 107,
+    "B": 37
+  },
+  "frac_A": 0.4566,
+  "frac_B": 0.1396,
+  "p_spec_median": 0.0099,
+  "q_spec_le_005": 0.6264,
+  "hub_median": 0.124,
+  "go_median": 2.1043582882822326e-15,
+  "rep_mean": 0.847,
+  "seconds": 1463.4
+}

@@ -1,0 +1,26 @@
+{
+  "fold": 4,
+  "lam": 1.0,
+  "steps": 10,
+  "table": [
+    {
+      "variant": "baseline",
+      "z": 1.414,
+      "rep": 0.876,
+      "n": 85
+    },
+    {
+      "variant": "consensus",
+      "z": 1.279,
+      "rep": 0.927,
+      "n": 85
+    },
+    {
+      "variant": "refined",
+      "z": 1.607,
+      "rep": 0.826,
+      "n": 85
+    }
+  ],
+  "seconds": 375.63
+}

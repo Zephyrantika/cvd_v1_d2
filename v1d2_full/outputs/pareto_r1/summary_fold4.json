@@ -1,0 +1,19 @@
+{
+  "fold": 4,
+  "diseases": 90,
+  "source_counts": {
+    "baseline": 36,
+    "lam0.5_mu1.0": 15,
+    "lam1.0_mu1.0_size40": 12,
+    "lam1.0_mu1.0_size15": 10,
+    "lam1.0_mu1.0_size30": 8,
+    "lam1.0_mu1.0_size20": 6,
+    "lam1.0_mu1.0": 3
+  },
+  "front_size_mean": 1.63,
+  "candidates_mean": 6.7,
+  "z_median": 1.885,
+  "rep_mean": 0.838,
+  "hub_median": 0.155,
+  "frac_rep_ge_0.7": 0.889
+}

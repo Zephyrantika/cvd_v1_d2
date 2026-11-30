@@ -1,0 +1,14 @@
+{
+  "fold": 4,
+  "modules": 518,
+  "reliability_counts": {
+    "A": 240,
+    "B": 148,
+    "C": 130
+  },
+  "frac_A": 0.4633,
+  "frac_B": 0.2857,
+  "p_spec_median": 0.0099,
+  "q_spec_le_005": 0.861,
+  "seconds": 3164.63
+}

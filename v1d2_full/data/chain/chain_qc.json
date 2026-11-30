@@ -1,0 +1,38 @@
+{
+  "disease_phenotype_pairs": 11532,
+  "disease_gene_pairs_by_source": {
+    "clingen": 100,
+    "clinvar": 462,
+    "ctd_direct": 209,
+    "disgenet": 1319,
+    "hpo": 455,
+    "opentargets": 1125,
+    "original": 568
+  },
+  "disease_gene_unique_pairs": 1761,
+  "disease_gene_diseases_with_new": 348,
+  "gene_phenotype_pairs": 264510,
+  "gene_pathway_pairs": 182054,
+  "gene_pathway_by_source": {
+    "reactome": 104078,
+    "wikipathways": 39373,
+    "kegg": 38603
+  },
+  "gene_tissue_rows": 76153,
+  "gene_tissue_tissues": 5,
+  "gene_gene_edges_by_source": {
+    "biogrid": 865627,
+    "huri": 38712,
+    "string700": 232869
+  },
+  "diseases": 452,
+  "genes_in_universe": 16992,
+  "genes_in_dim": 16580,
+  "diseases_without_known_genes": 0,
+  "diseases_with_le2_genes_all": 316,
+  "median_genes_all": 1.0,
+  "diseases_with_le2_genes": 426,
+  "phenotype_terms_with_ic": 19894,
+  "pathways": 3543,
+  "disease_gene_genes_outside_universe": 12
+}

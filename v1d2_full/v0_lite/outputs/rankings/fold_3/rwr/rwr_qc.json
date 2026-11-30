@@ -1,0 +1,25 @@
+{
+  "candidate_genes": 16992,
+  "config_hash": "867aa9d921efaaddcbd6bab5bab3e63fd7e9ab183364f74e43924da0308f84a5",
+  "converged": true,
+  "fold": 3,
+  "iterations": 34,
+  "maximum_final_diff": 9.188483333566921e-11,
+  "maximum_mass_error": 3.441691376337985e-14,
+  "minimum_score": 0.0,
+  "ranking_rows": 1529280,
+  "selected_alpha": 0.5,
+  "test_queries": 90,
+  "test_seed_qc": {
+    "queries": 90,
+    "uniform_seed_fallback_diseases": [],
+    "use_frequency": true,
+    "use_ic": true
+  },
+  "validation_seed_qc": {
+    "queries": 90,
+    "uniform_seed_fallback_diseases": [],
+    "use_frequency": true,
+    "use_ic": true
+  }
+}

@@ -302,3 +302,19 @@ STRING 900 上重跑精修并分级，结论是否定的。
 | 运行输入附件 | 新增 `outputs/pareto_r1/`（最终选点模块与选点表）与修正后的 `outputs/refined_grading/`、`outputs/pareto/`，共 56.0 MB |
 
 对接方若只要模块清单，直接读 `tables/module_table.csv`（452 行，含等级、z、p、复现率、hub、GO、基因列表）；若要重跑，用运行输入里的 `pareto_r1/` 即可，不必再执行选点。
+
+
+## v2.20 更新（2026-11-30）完整包进仓库，克隆即用
+
+`v1d2_full/`（105.5 MB，539 个文件）已直接提交进仓库，不再依赖 Release 附件。
+
+克隆后两条命令即可验证：
+
+```powershell
+python run_v1d2_full.py --stage verify     # 清点 14 项组件，全部存在
+python run_v1d2_full.py --stage compare    # 五折对照：基线 21.9% vs 方法 50.0%
+```
+
+包内含：Python 包、61 个脚本、五折分数矩阵与扰动划分、26 组候选精修、最终选点、五折分级结果、数据链、上游最小数据 `v0_lite`、模块总表。
+
+要重跑某一折：`python run_v1d2_full.py --stage reproduce --fold 0 --draws 100 --runs 20`（约 20–40 分钟）。
