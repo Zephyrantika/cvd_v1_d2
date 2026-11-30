@@ -291,3 +291,14 @@ STRING 900 上重跑精修并分级，结论是否定的。
 新增附件 `direction2_v0_lite_2026-11-30.zip`（42.3 MB），含上游最小可用数据：五折异质图与转移矩阵、表型与基因表、STRING 700/900 边、GO 注释、折划分、RWR alpha。
 
 现在只需「仓库 + 三个附件」，`--v0-root` 指向解压出的 `v0_lite/` 即可复现，不必再找上游 `phenotype-network-v0` 项目。已实测：用 v0_lite 跑精修 fold 0，得 z 2.173 / 1.650 / 2.101，与完整上游一致。
+
+
+## v2.19 更新（2026-11-30）交付物对齐修正后的数字
+
+| 项 | 修正 |
+|---|---|
+| `tables/module_table.csv` | 重新生成，A 226 / B 93 / C 133（与复现一致，旧版是 230/91/131） |
+| `tables/t1_A_grade_five_fold.csv` | 改为修正后逐折：42/14/14/10/19 与 66/39/42/45/34 |
+| 运行输入附件 | 新增 `outputs/pareto_r1/`（最终选点模块与选点表）与修正后的 `outputs/refined_grading/`、`outputs/pareto/`，共 56.0 MB |
+
+对接方若只要模块清单，直接读 `tables/module_table.csv`（452 行，含等级、z、p、复现率、hub、GO、基因列表）；若要重跑，用运行输入里的 `pareto_r1/` 即可，不必再执行选点。
